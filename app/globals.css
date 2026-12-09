@@ -1,182 +1,367 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
+/* ==========================================================================
+   Design system: "Systems in motion"
+   Dark only. Graphite ink, warm paper text, one ember signal colour.
+   ========================================================================== */
 
-/* Light: cool paper, crisp type, same cyan/teal brand as dark */
 :root {
-  --background: oklch(0.985 0.006 250);
-  --foreground: oklch(0.22 0.04 255);
-  --card: oklch(1 0.004 250);
-  --card-foreground: oklch(0.22 0.04 255);
-  --popover: oklch(1 0.004 250);
-  --popover-foreground: oklch(0.22 0.04 255);
-  --primary: oklch(0.52 0.14 200);
-  --primary-foreground: oklch(0.995 0 0);
-  --secondary: oklch(0.955 0.012 240);
-  --secondary-foreground: oklch(0.28 0.04 255);
-  --muted: oklch(0.955 0.012 240);
-  --muted-foreground: oklch(0.48 0.03 255);
-  --accent: oklch(0.94 0.03 210);
-  --accent-foreground: oklch(0.22 0.04 255);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.90 0.014 250);
-  --input: oklch(0.90 0.014 250);
-  --ring: oklch(0.52 0.14 200);
-  --chart-1: oklch(0.52 0.14 200);
-  --chart-2: oklch(0.48 0.12 250);
-  --chart-3: oklch(0.58 0.10 210);
-  --chart-4: oklch(0.65 0.16 40);
-  --chart-5: oklch(0.55 0.14 300);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.98 0.006 250);
-  --sidebar-foreground: oklch(0.22 0.04 255);
-  --sidebar-primary: oklch(0.52 0.14 200);
-  --sidebar-primary-foreground: oklch(0.995 0 0);
-  --sidebar-accent: oklch(0.955 0.012 240);
-  --sidebar-accent-foreground: oklch(0.22 0.04 255);
-  --sidebar-border: oklch(0.90 0.014 250);
-  --sidebar-ring: oklch(0.52 0.14 200);
-}
+  /* Colour: surfaces step up in lightness, never in hue */
+  --ink-0: oklch(0.165 0.007 255); /* page */
+  --ink-1: oklch(0.195 0.008 255); /* raised surface */
+  --ink-2: oklch(0.235 0.009 255); /* card / input */
+  --ink-3: oklch(0.28 0.01 255); /* hover */
 
-.dark {
-  --background: oklch(0.11 0 0);
-  --foreground: oklch(0.95 0.01 200);
-  --card: oklch(0.15 0 0);
-  --card-foreground: oklch(0.95 0.01 200);
-  --popover: oklch(0.15 0 0);
-  --popover-foreground: oklch(0.95 0.01 200);
-  --primary: oklch(0.7 0.17 200);
-  --primary-foreground: oklch(0.11 0 0);
-  --secondary: oklch(0.35 0.04 250);
-  --secondary-foreground: oklch(0.95 0.01 200);
-  --muted: oklch(0.25 0.01 0);
-  --muted-foreground: oklch(0.6 0.02 200);
-  --accent: oklch(0.7 0.17 200);
-  --accent-foreground: oklch(0.11 0 0);
-  --destructive: oklch(0.55 0.20 25);
-  --destructive-foreground: oklch(0.95 0.01 200);
-  --border: oklch(0.22 0.01 0);
-  --input: oklch(0.22 0.01 0);
-  --ring: oklch(0.7 0.17 200);
-  --chart-1: oklch(0.7 0.17 200);
-  --chart-2: oklch(0.65 0.15 250);
-  --chart-3: oklch(0.75 0.12 150);
-  --chart-4: oklch(0.55 0.18 30);
-  --chart-5: oklch(0.6 0.14 300);
-  --sidebar: oklch(0.12 0 0);
-  --sidebar-foreground: oklch(0.95 0.01 200);
-  --sidebar-primary: oklch(0.7 0.17 200);
-  --sidebar-primary-foreground: oklch(0.11 0 0);
-  --sidebar-accent: oklch(0.22 0.01 0);
-  --sidebar-accent-foreground: oklch(0.95 0.01 200);
-  --sidebar-border: oklch(0.22 0.01 0);
-  --sidebar-ring: oklch(0.7 0.17 200);
+  --paper: oklch(0.955 0.006 85); /* primary text */
+  --paper-2: oklch(0.74 0.008 255); /* secondary text */
+  --paper-3: oklch(0.56 0.009 255); /* tertiary / meta */
+
+  --rule: oklch(1 0 0 / 0.075);
+  --rule-strong: oklch(1 0 0 / 0.14);
+
+  /* The only chromatic colour. Used for signal: live state, focus, the data in motion. */
+  --ember: oklch(0.72 0.175 45);
+  --ember-dim: oklch(0.72 0.175 45 / 0.14);
+  --ember-ink: oklch(0.17 0.02 45);
+
+  /* Motion: one curve family, three speeds */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 180ms;
+  --dur-2: 420ms;
+  --dur-3: 900ms;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --max: 84rem;
+  --section-y: clamp(6rem, 12vw, 11rem);
+  --nav-h: 4.25rem;
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ink-0: var(--ink-0);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ember: var(--ember);
+  --color-ember-dim: var(--ember-dim);
+  --color-ember-ink: var(--ember-ink);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Type scale: fluid, 1.25 ratio at the small end, opening up on large screens */
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.4;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-lead: clamp(1.125rem, 0.9rem + 0.6vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  --text-h3--line-height: 1.15;
+  --text-h2: clamp(2.25rem, 1.4rem + 3.2vw, 4.5rem);
+  --text-h2--line-height: 1;
+  --text-display: clamp(2.6rem, 0.9rem + 4.5vw, 6rem);
+  --text-display--line-height: 0.95;
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    background: var(--ink-0);
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background text-foreground;
+    background: var(--ink-0);
+    color: var(--paper);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    font-variation-settings: 'wdth' 100;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--ember);
+    color: var(--ember-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ember);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
 @layer components {
-  .glass {
-    @apply backdrop-blur-md bg-black/[0.04] border border-border dark:bg-white/10 dark:border-white/20;
+  /* Page frame: equal left and right edges everywhere */
+  .frame {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
 
-  .glass-dark {
-    @apply backdrop-blur-md border border-border bg-card/80 dark:bg-card/40 dark:border-white/10;
+  /* Display type: Archivo opened up on the width axis */
+  .display {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    font-weight: 560;
+    font-variation-settings: 'wdth' 112;
+    letter-spacing: -0.035em;
+  }
+  .h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    font-weight: 560;
+    font-variation-settings: 'wdth' 110;
+    letter-spacing: -0.03em;
+  }
+  .h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    font-weight: 540;
+    font-variation-settings: 'wdth' 104;
+    letter-spacing: -0.015em;
   }
 
-  .card-gradient {
-    @apply bg-gradient-to-br from-card to-muted/40 dark:from-card dark:to-card/50;
+  /* Meta: the mono "system readout" voice */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--paper-3);
   }
 
-  .text-gradient {
-    @apply bg-gradient-to-r from-cyan-600 via-teal-600 to-blue-600 bg-clip-text text-transparent dark:from-cyan-400 dark:via-cyan-400 dark:to-blue-400;
+  .signal-dot {
+    position: relative;
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ember);
+    box-shadow: 0 0 0 3px var(--ember-dim);
   }
 
-  .hover-lift {
-    @apply transition-all duration-300 hover:translate-y-[-4px] hover:shadow-lg hover:shadow-black/8 dark:hover:shadow-black/25;
-  }
-
-  .fade-in {
-    @apply animate-in fade-in duration-500;
-  }
-
-  .slide-in-from-bottom {
-    @apply animate-in slide-in-from-bottom-4 duration-500;
+  .hairline {
+    border-color: var(--rule);
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
+/* --------------------------------------------------------------------------
+   Load-in: one line-mask reveal for the hero. CSS so it never delays LCP.
+   -------------------------------------------------------------------------- */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask > span {
+  display: block;
+}
+/* Small screens: let the headline flow naturally instead of forcing authored line breaks */
+@media (max-width: 767px) {
+  .line-mask,
+  .line-mask > span {
+    display: inline;
+    overflow: visible;
   }
 }
 
-@keyframes glow {
-  0%, 100% {
-    opacity: 0.5;
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 768px) {
+    .line-mask > span {
+      animation: line-up var(--dur-3) var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+    }
   }
-  50% {
+  @media (max-width: 767px) {
+    .lines-enter {
+      animation: enter var(--dur-3) var(--ease-out) both;
+      animation-delay: 80ms;
+    }
+  }
+  .enter {
+    animation: enter var(--dur-3) var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
     opacity: 1;
+    transform: none;
   }
 }
 
-.float {
-  animation: float 3s ease-in-out infinite;
+/* --------------------------------------------------------------------------
+   Architecture diagrams
+   -------------------------------------------------------------------------- */
+.dg {
+  overflow: visible;
+}
+.dg-rect {
+  fill: var(--ink-1);
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+.dg-box[data-core] .dg-rect {
+  fill: var(--ember-dim);
+  stroke: var(--ember);
+}
+.dg-title {
+  fill: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+}
+.dg-sub {
+  fill: var(--paper-3);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+}
+.dg-wire {
+  fill: none;
+  stroke: var(--paper-3);
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.dg-packet-halo {
+  fill: var(--ember);
+  opacity: 0.22;
+}
+.dg-packet-core {
+  fill: var(--ember);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-packet {
+    display: none;
+  }
 }
 
-.glow {
-  animation: glow 2s ease-in-out infinite;
+/* --------------------------------------------------------------------------
+   Story state. Only active once JS sets data-step on a chapter (desktop).
+   -------------------------------------------------------------------------- */
+.story [data-stage] {
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.story .dg-box[data-stage='2'] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    transform var(--dur-3) var(--ease-out);
+}
+.story .dg-wire {
+  transition: stroke-dashoffset var(--dur-3) var(--ease-out) calc(var(--i, 0) * 70ms + 120ms);
+}
+.story[data-step='1'] .dg [data-stage='2'],
+.story[data-step='1'] .dg [data-stage='3'],
+.story[data-step='2'] .dg [data-stage='3'] {
+  opacity: 0;
+}
+.story[data-step='1'] .dg-box[data-stage='2'] {
+  transform: translateY(6px) scale(0.98);
+}
+.story[data-step='1'] .dg-wire {
+  stroke-dashoffset: 1;
+}
+.story .dg-box[data-core] .dg-rect {
+  transition: stroke-width var(--dur-2), filter var(--dur-2);
+}
+.story[data-step='3'] .dg-box[data-core] .dg-rect,
+.story:not([data-step]) .dg-box[data-core] .dg-rect {
+  filter: drop-shadow(0 0 10px oklch(0.72 0.175 45 / 0.35));
+}
+
+.story [data-step-trigger] {
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.story[data-step] [data-step-trigger] {
+  opacity: 0.28;
+}
+.story[data-step='1'] [data-step-trigger='1'],
+.story[data-step='2'] [data-step-trigger='2'],
+.story[data-step='3'] [data-step-trigger='3'] {
+  opacity: 1;
+}
+
+.story .step-label {
+  display: none;
+}
+.story:not([data-step]) .step-label[data-for='3'],
+.story[data-step='1'] .step-label[data-for='1'],
+.story[data-step='2'] .step-label[data-for='2'],
+.story[data-step='3'] .step-label[data-for='3'] {
+  display: inline-flex;
+}
+
+/* Placeholder figures: visibly unfinished on purpose, so they get replaced, never mistaken for data */
+.placeholder {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--ember);
+  border-bottom: 1px dashed oklch(0.72 0.175 45 / 0.5);
+}
+
+/* Live signal: the "still running" end of the current role's span */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ember);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ember);
+    animation: live 2.4s var(--ease-out) infinite;
+  }
+}
+@keyframes live {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
 }

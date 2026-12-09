@@ -1,21 +1,19 @@
-import Navbar from '@/components/navbar';
-import Hero from '@/components/hero';
-import Projects from '@/components/projects';
-import Skills from '@/components/skills';
-import Experience from '@/components/experience';
+import Hero from '@/components/hero/hero';
+import Work from '@/components/work/work';
+import Experience from '@/components/experience/experience';
+import Stack from '@/components/stack/stack';
+import Recognition from '@/components/recognition';
 import Contact from '@/components/contact';
-import Footer from '@/components/footer';
 
 export default function Home() {
   return (
     <>
-      <Navbar />
       <Hero />
-      <Projects />
-      <Skills />
+      <Work />
       <Experience />
+      <Stack />
+      <Recognition />
       <Contact />
-      <Footer />
     </>
   );
 }
